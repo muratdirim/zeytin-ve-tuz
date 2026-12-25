@@ -1,0 +1,13 @@
+/* yalnız fener.html; deneme.css'in üstüne */
+#perde { position: absolute; inset: 0; background: #04080b; opacity: 0; pointer-events: none; transition: opacity .8s; }
+#perde.acik { opacity: 1; }
+/* meyhaneden gelen iki vuruş: sesin geldiği yanda */
+#tik { position: absolute; left: 0; top: 0; padding: 8px 14px; color: var(--altin); font: italic 700 32px/1 'Alegreya Sans', sans-serif; text-shadow: var(--golge); white-space: nowrap; pointer-events: none; }
+#tik.vur { animation: tik .22s ease-out; }
+@keyframes tik { 0% { margin-top: -10px; } 60% { margin-top: 4px; } 100% { margin-top: 0; } }
+
+/* kayaya giden ya da çarpan geminin üstünde: pişmiş toprak pul, önünde sallanan gemi çanı (o anda çan da çalar) */
+.tehlike { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: url(arayuz/kiremit.webp) center / 100% 100%, #b3482a; box-shadow: 0 0 0 2px rgba(20, 8, 4, .5), 0 0 20px 7px rgba(255, 120, 50, .5); color: #fff6e2; font: 400 36px/54px Marcellus, serif; text-align: center; pointer-events: none; }
+.arayuz .tehlike { font-size: 0; }
+.arayuz .tehlike::after { content: ''; position: absolute; left: 8px; top: 1px; width: 40px; height: 48px; background: url(arayuz/can.webp) center / contain no-repeat; filter: drop-shadow(0 2px 2px rgba(40, 10, 0, .8)); transform-origin: 50% 5px; animation: tehlike .5s ease-in-out infinite alternate; }
+@keyframes tehlike { from { transform: rotate(-17deg); } to { transform: rotate(17deg); } }

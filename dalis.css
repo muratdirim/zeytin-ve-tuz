@@ -1,0 +1,7 @@
+/* yalnız dalis.html; deneme.css'in üstüne */
+/* suyun altına inerken dünya değişir: ince çubuk */
+#kara { position: absolute; left: 50%; top: 56%; width: 160px; height: 2px; margin-left: -80px; border-radius: 2px; background: rgba(243, 234, 216, .16); pointer-events: none; }
+#kara i { display: block; width: 0; height: 100%; border-radius: 2px; background: var(--altin); transition: width .3s; }
+/* kumu silmeyi gösteren el: kabarıklığın üstünde yavaşça gidip gelir */
+#el.sur { animation: elsur 2.6s ease-in-out infinite; }
+@keyframes elsur { 0%, 100% { transform: translateX(-34px); } 25% { transform: translate(34px, 8px); } 50% { transform: translate(-34px, 18px); } 75% { transform: translate(34px, 28px); } }

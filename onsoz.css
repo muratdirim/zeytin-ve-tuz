@@ -1,0 +1,36 @@
+/* yalnız onsoz.html. Yazı ölçüleri ve renkler deneme.css'ten: altyazı kutusuz, düğme bronz levha */
+#resimler, .resim { position: fixed; inset: 0; overflow: hidden; }
+.resim { opacity: 0; transition: opacity 1.4s linear; }
+.resim.acik { opacity: 1; }
+.resim > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+/* gerçek resmin altı da yazı için kararır; kod çizimi bunu kendi içinde yapar */
+.resim:has(img)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 52%, rgba(11, 20, 24, .6) 74%, rgba(11, 20, 24, .92)); }
+
+#soz { position: fixed; left: 50%; bottom: calc(var(--alt) + 76px); width: max-content; max-width: min(560px, calc(100% - 48px)); margin: 0; translate: -50% 0; font-size: 28px; line-height: 1.3; text-align: center; text-wrap: balance; text-shadow: var(--golge); pointer-events: none; transition: opacity .5s; }
+#soz.git { opacity: 0; }
+#soz span { opacity: 0; transition: opacity .9s; }
+#soz span.acik { opacity: 1; }
+.buyukYazi #soz { font-size: 33px; }
+
+#gec, #dokun { padding: 0; border: 1px solid transparent; border-radius: 9px; background: #2b2118; color: #fff6e2; font: 400 20px/1 Marcellus, serif; text-shadow: 0 1px 2px #120b05; touch-action: manipulation; cursor: pointer; }
+/* küçük levha, 48'lik dokunma alanı */
+#gec { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); width: 76px; height: 48px; background: none; color: #e6d6b4; isolation: isolate; opacity: .8; transition: opacity .5s; }
+#gec.git { opacity: 0; pointer-events: none; }
+#gec::before { content: ''; position: absolute; z-index: -1; inset: 4px 1px; border: 1px solid transparent; border-image: url(arayuz/levha.webp) 38 46 fill / 12px 15px / 1px; border-radius: 7px; background: #2b2118; }
+#dokun { position: fixed; left: 50%; top: 50%; min-width: 210px; height: 68px; padding: 0 34px; white-space: nowrap; translate: -50% -50%; border-image: url(arayuz/levha.webp) 38 46 fill / 19px 23px / 2px; font-size: 22px; }
+:is(#gec, #dokun):active { filter: brightness(.75); }
+:is(#gec, #dokun):focus-visible { outline: 2px solid var(--altin); outline-offset: 2px; }
+
+#baslik { position: fixed; inset: 0; display: grid; place-content: center; padding-bottom: 12vh; background: rgba(11, 20, 24, .66); text-align: center; opacity: 0; transition: opacity .8s; pointer-events: none; }
+#baslik.acik { opacity: 1; }
+#baslik h1 { margin: 0; font: 400 52px/1.08 Marcellus, serif; text-shadow: var(--golge); }
+#baslik h1::after { content: ''; display: block; width: 236px; height: 41px; margin: 16px auto 0; background: url(arayuz/dal.webp) center / contain no-repeat; }
+
+#perde { position: fixed; inset: 0; background: #071014; pointer-events: none; opacity: 1; transition: opacity .7s; }
+#perde.git { opacity: 0; }
+@media (max-width: 340px) { #soz { font-size: 25px; } #baslik h1 { font-size: 44px; } }
+@media (orientation: landscape) and (max-height: 560px) {
+  #soz { bottom: 34px; max-width: min(560px, calc(100% - 220px)); font-size: 26px; }
+  #soz span { display: block; }
+  .buyukYazi #soz { font-size: 30px; }
+}

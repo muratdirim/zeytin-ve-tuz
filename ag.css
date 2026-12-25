@@ -1,0 +1,20 @@
+/* yalnız ag.html; deneme.css'in üstüne */
+/* yatayda eller ortada: halat yazısı sola çekilir */
+@media (max-height: 480px) {
+  #yazi.halatta { left: var(--sol); max-width: 38%; transform: none; }
+  #yazi.halatta.vur { animation-name: vur2; }
+}
+/* hayalet el, halat: aşağı kaydır */
+#el.cek { animation: elcek 1.15s ease-in infinite; }
+@keyframes elcek { 0% { transform: none; opacity: 0; } 18%, 72% { opacity: 1; } 78%, 100% { transform: translateY(17vh); } 100% { opacity: 0; } }
+/* halatın hâli: sarkıkken aşağı akan altın oklar, gerginken denize doğru akan kiremit oklar */
+#cekis { position: absolute; width: 46px; height: 85px; margin: -42px 0 0 -23px; pointer-events: none; transition: rotate .18s; }
+#cekis svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 1px #0b1418) drop-shadow(0 1px 3px #0b1418); }
+#cekis path { fill: none; stroke: var(--altin); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: .3; animation: cekis .7s linear infinite; }
+#cekis path:nth-child(2) { animation-delay: .12s; }
+#cekis path:nth-child(3) { animation-delay: .24s; }
+#cekis.gergin { rotate: 180deg; scale: .72; }
+#cekis.gergin path { stroke: #ff8a66; animation-duration: 1.5s; }
+#cekis.kaydi { scale: 1.25; }
+#cekis.kaydi path { stroke: #ff6a45; stroke-width: 9; animation-duration: .4s; }
+@keyframes cekis { 0%, 75%, 100% { opacity: .3; } 30% { opacity: 1; } }

@@ -1,0 +1,8 @@
+/* yalnız ates.html; deneme.css'in üstüne */
+/* yer değiştirirken kararma */
+#perde { position: absolute; inset: 0; background: #04080b; opacity: 0; pointer-events: none; transition: opacity .7s; }
+#perde.kapali { opacity: 1; }
+/* surda alev küçülünce kenarlar hafifçe kararır; orta, yol ve alt açık kalır (en koyu .45) */
+#golge { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse 78% 74% at 50% 62%, rgba(5, 8, 16, 0) 40%, rgba(5, 8, 16, .2) 68%, rgba(4, 6, 12, .45) 100%); }
+/* yalnız ?tani=1 */
+#tani { position: fixed; left: 6px; top: calc(env(safe-area-inset-top) + 6px); z-index: 9; max-width: min(340px, calc(100% - 72px)); padding: 5px 7px; border-radius: 6px; background: rgba(0, 0, 0, .72); color: #fff; font: 11px/1.35 system-ui, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; pointer-events: none; }

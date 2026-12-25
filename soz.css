@@ -1,0 +1,46 @@
+/* yalnız soz.html; deneme.css'in üstüne */
+#yazi { z-index: 2; }
+#perde { position: absolute; inset: 0; background: #050a0d; opacity: 0; pointer-events: none; transition: opacity 1s; }
+#perde.kapali { opacity: 1; }
+/* sesin geldiği yerde kısa yazı */
+#ses { position: absolute; left: 0; top: 0; font: italic 700 30px/1.2 'Alegreya Sans', sans-serif; text-shadow: var(--golge); color: var(--altin); white-space: nowrap; pointer-events: none; transform: translate(-50%, -100%); }
+#ses.vur { animation: sesv .22s ease-out; }
+@keyframes sesv { 0% { transform: translate(-50%, -100%) scale(1.35); } }
+/* dümen: liman ağzının işareti ve oraya akan çizgiler */
+#agiz, #akis { position: absolute; left: 0; top: 0; pointer-events: none; }
+#agiz { width: 40px; height: 40px; margin: -20px 0 0 -20px; opacity: .95; }
+#agiz.iyi { opacity: .55; }
+#akis { width: 90px; height: 40px; margin: -20px 0 0 -45px; }
+#agiz svg, #akis svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1px 3px #000); }
+#agiz path, #akis path { fill: none; stroke: var(--altin); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#akis path { opacity: .15; animation: akis 1s linear infinite; }
+#akis path:nth-child(2) { animation-delay: .16s; }
+#akis path:nth-child(3) { animation-delay: .32s; }
+@keyframes akis { 0%, 70%, 100% { opacity: .15; } 25% { opacity: 1; } }
+/* yelken: keten bezin o anki boyu ve yükü (bez kızarır), halatla bağlı iki bronz pul */
+#yelken { position: absolute; right: max(14px, env(safe-area-inset-right)); bottom: var(--alt); display: flex; align-items: center; gap: 16px; isolation: isolate; pointer-events: none; }
+#yelken::before { content: ''; position: absolute; z-index: -1; right: 42px; bottom: 50%; width: 100px; height: 12px; margin-bottom: -6px; background: url(arayuz/halat.webp) 0 50% / auto 13px repeat-x; }
+#yelken > svg { width: 58px; height: 94px; overflow: visible; filter: drop-shadow(0 0 4px #000); }
+#yelken path { stroke-linejoin: round; stroke-linecap: round; }
+#yelken .govde { fill: #6b4527; stroke: #e2bd7d; stroke-width: 2.4; }
+#yelken .direk { fill: none; stroke: #c79a5c; stroke-width: 4; }
+#yelken .bez { stroke: #7a5230; stroke-width: 2.6; stroke-dasharray: 5 2.4; }
+#yelken button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 50%; background: #2b2118 url(arayuz/pul.webp) center / 100% 100%; box-shadow: 0 3px 6px rgba(4, 8, 10, .6); color: #f6ead0; text-shadow: 0 1px 2px #120b05; font: 400 20px/1 Marcellus, serif; pointer-events: auto; }
+#yelken button svg { width: 26px; height: 17px; }
+#yelken button path { fill: none; stroke: currentColor; stroke-width: 3; }
+#yelken button:active { translate: 0 1px; filter: brightness(1.4); }
+#yelken button.uc { color: rgba(246, 234, 208, .4); filter: brightness(.7); }
+#yelken button.uyar { color: #ffd272; animation: uyar .7s ease-in-out infinite alternate; }
+/* yelken yardımı: el düğmenin üstünde baş aşağı durur, yazı ona yer açar */
+#el.ters { rotate: 180deg; transform-origin: 39px 8px; }
+/* dümende yazı yukarıda, bakılan ufka yakın durur: elleri, kolu ve düğmeleri örtmez. alttaki kararma da kalkar */
+#yelken:not([hidden]) ~ #yazi { bottom: auto; top: calc(var(--ust) + 62px); }
+#saha:has(#yelken:not([hidden]))::before { opacity: 0; }
+/* yardım eli küçük durur: oyuncunun kollarının arasında kalır */
+#yelken:not([hidden]) ~ #el.ters { scale: .72; }
+@keyframes uyar { from { box-shadow: 0 0 0 1px rgba(243, 183, 64, .6); } to { box-shadow: 0 0 0 4px rgba(243, 183, 64, .9), 0 0 22px 9px rgba(243, 183, 64, .5); } }
+@media (max-height: 480px) {
+  #yelken:not([hidden]) ~ #yazi { top: 16px; }
+  #yelken { right: max(20px, env(safe-area-inset-right)); bottom: 12px; }
+  #yelken button { width: 76px; height: 76px; }
+}

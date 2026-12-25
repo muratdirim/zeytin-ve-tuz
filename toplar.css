@@ -1,0 +1,8 @@
+/* yalnız toplar.html; deneme.css'in üstüne */
+#kara { position: absolute; inset: 0; background: #050a0d; opacity: 0; pointer-events: none; transition: opacity .9s; }
+#kara.acik { opacity: 1; }
+/* hayalet el, çuval: yukarı kaldır */
+/* yatayda kıvılcım yazıya yakın: el yandan uzanır, yazıyı örtmez */
+@media (orientation: landscape) { #el.yan { rotate: -72deg; transform-origin: 39px 8px; } }
+#el.kaldir { animation: elkaldir 1.4s ease-out infinite; }
+@keyframes elkaldir { 0% { transform: none; opacity: 0; } 18%, 72% { opacity: 1; } 80%, 100% { transform: translateY(-18vh); } 100% { opacity: 0; } }

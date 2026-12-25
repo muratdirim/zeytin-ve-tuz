@@ -1,0 +1,5 @@
+/* yalnız salincak.html; deneme.css'in üstüne */
+/* karartma; yazı varsa kart gibi okunur */
+#perde { position: absolute; inset: 0; display: grid; place-items: center; background: #071014; opacity: 0; transition: opacity .9s; pointer-events: none; }
+#perde.acik { opacity: 1; }
+#perde p { margin: 0; padding: 0 28px; font: 400 32px/1.2 Marcellus, serif; text-align: center; text-wrap: balance; }

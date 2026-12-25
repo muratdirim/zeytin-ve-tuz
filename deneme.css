@@ -1,0 +1,174 @@
+/* Oyun ekranının ortak dili: altyazı, iş yazısı, düğme, ok, çember, yardım eli. Sekiz bölüm ve deneme.html kullanır.
+   Sıra: deneme.css, ortak.css (kart, bitiş, panel), bölümün kendi css'i. Bölüm css'inde yalnız o bölüme özgü şey durur. */
+:root {
+  --ust: max(12px, env(safe-area-inset-top));
+  --alt: max(24px, calc(env(safe-area-inset-bottom) + 10px));
+  --sol: max(24px, env(safe-area-inset-left));
+  --sag: max(24px, env(safe-area-inset-right));
+  --gece: #0b1418; --kemik: #f3ead8; --soluk: #cfc6b4; --altin: #f3b740; --bronz: #b9822f;
+  --koyu: rgba(11, 20, 24, .72); 
+  /* okunurluğu yazının kendi ince karanlık çevresi sağlar, ekranı karartmak değil */
+  --golge: 0 0 1px #0b1418, 0 0 2px #0b1418, 0 1px 3px rgba(11, 20, 24, .95), 0 0 7px rgba(11, 20, 24, .8), 0 0 16px rgba(11, 20, 24, .55);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  position: fixed; inset: 0; margin: 0; overflow: hidden; overscroll-behavior: none; background: var(--gece); color: var(--kemik);
+  font: 500 26px/1.24 'Alegreya Sans', system-ui, sans-serif; font-variant-numeric: lining-nums;
+  -webkit-text-size-adjust: 100%; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+[hidden] { display: none !important; }
+#saha { position: fixed; inset: 0; overflow: hidden; touch-action: none; }
+#saha * { touch-action: none; }
+#c { display: block; width: 100%; height: 100%; }
+button { font: inherit; color: inherit; }
+
+/* yazının arkasında kutu yok: ekranın yalnız en altı hafifçe kararır. alçak ve soluk kalsın: gece sahnesini ve elleri örtmesin */
+#saha::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: min(30%, 220px); opacity: 0; transition: opacity .35s; pointer-events: none; background: linear-gradient(to top, rgba(11, 20, 24, .55), rgba(11, 20, 24, .46) 45%, rgba(11, 20, 24, .2) 75%, rgba(11, 20, 24, 0)); }
+#saha:has(#yazi:not([hidden]))::before, #saha:has(#kart.acik)::before { opacity: 1; }
+@supports not selector(:has(*)) { #saha::before { opacity: .8; } }
+
+/* iş yazısı: küçük, sade, üstünde bronz zeytin dalı */
+#yazi {
+  position: absolute; left: 50%; bottom: calc(var(--alt) + 36px); transform: translateX(-50%);
+  width: max-content; max-width: min(560px, calc(100% - 48px)); font-size: 22px; text-align: center; text-wrap: balance; text-shadow: var(--golge); pointer-events: none;
+}
+#yazi::before { content: ''; display: block; width: 120px; height: 21px; margin: 0 auto 5px; background: url(arayuz/dal.webp) center / contain no-repeat; filter: drop-shadow(0 1px 2px rgba(4, 8, 10, .85)); }
+/* dik telefonda uzun iş yazısı tek satıra sıkışmaz, iki eşit satıra bölünür */
+@media (orientation: portrait) { #yazi:not(:has(span)) { max-width: min(12.5em, calc(100% - 48px)); } }
+/* söz: konuşanın adı altın, sözü iri */
+#yazi b { display: block; margin-bottom: 3px; font: 400 22px/1.2 Marcellus, serif; letter-spacing: .02em; color: var(--altin); -webkit-text-stroke: .45px var(--altin); }
+#yazi span { display: block; font-size: 26px; white-space: pre-line; text-wrap: balance; }
+#yazi:has(span)::before { display: none; }
+#dugme:not([hidden]) ~ #yazi, #yelken:not([hidden]) ~ #yazi { bottom: calc(var(--alt) + 100px); }
+#yazi.kollu { bottom: calc(var(--alt) + 156px); }
+/* oyuncunun kendi sözü */
+#yazi.buyuk { max-width: calc(100% - 56px); }
+#yazi.buyuk span { font: 400 min(48px, 11.6vw)/1.12 Marcellus, serif; }
+#yazi.buyuk.uzun span { font-size: min(40px, 9.8vw); }
+#yazi.vur { animation: vur .8s ease-out; }
+@keyframes vur { 30% { color: var(--altin); transform: translateX(-50%) scale(1.06); } }
+.buyukYazi #yazi { font-size: 27px; }
+.buyukYazi #yazi:not(.buyuk) span { font-size: 32px; }
+.buyukYazi #yazi b { font-size: 24px; }
+
+#acilis { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--ust) var(--sag) var(--alt) var(--sol); background: rgba(11, 20, 24, .9); transition: opacity .7s; }
+#acilis p { margin: 0; max-width: 15em; font-size: 28px; line-height: 1.35; text-align: center; text-wrap: balance; }
+#acilis.git { opacity: 0; pointer-events: none; }
+
+#dugme {
+  position: absolute; left: 50%; bottom: var(--alt); transform: translateX(-50%); min-width: 210px; height: 68px; padding: 0 30px;
+  border: 1px solid transparent; border-image: url(arayuz/levha.webp) 38 46 fill / 19px 23px / 2px; border-radius: 9px; background: #2b2118; color: #fff6e2; font: 400 25px/1 Marcellus, serif; white-space: nowrap; text-shadow: 0 1px 2px #120b05;
+}
+#dugme.bas { translate: 0 1px; filter: brightness(1.35) saturate(1.3); }
+.buyukYazi #dugme { font-size: 30px; }
+#dugme.vur { animation: dvur .8s ease-out; }
+@keyframes dvur { 25%, 70% { box-shadow: 0 0 0 10px rgba(243, 183, 64, .3); } }
+
+#ok {
+  position: absolute; left: 0; top: 0; width: 72px; height: 72px; margin: -36px 0 0 -36px; padding: 17px; border: 0;
+  border-radius: 50%; background: #2b2118 url(arayuz/pul.webp) center / 100% 100%; box-shadow: 0 2px 5px rgba(4, 8, 10, .55); color: var(--altin);
+}
+#ok svg { display: block; width: 100%; height: 100%; animation: okit 1s ease-in-out infinite alternate; pointer-events: none; }
+#ok path { stroke-width: 4.2; }
+@keyframes okit { to { transform: translateX(6px); } }
+
+#parla { position: absolute; left: 0; top: 0; width: 190px; height: 190px; margin: -95px 0 0 -95px; border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(circle, rgba(255, 224, 130, .8), rgba(243, 183, 64, .36) 40%, transparent 70%); }
+.dalga { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border: 1.5px solid var(--kemik); border-radius: 50%; pointer-events: none; animation: dalga .5s ease-out forwards; }
+@keyframes dalga { from { transform: scale(.3); opacity: .9; } to { transform: scale(1.3); opacity: 0; } }
+
+/* yapılan işin altında durur, üstünü örtmez. bronz halka doldukça ısınır */
+#cember { position: absolute; left: 0; top: 0; width: 96px; height: 96px; margin: 26px 0 0 -48px; pointer-events: none; transform: rotate(-90deg); background: url(arayuz/halka.webp) center / 100% 100%; filter: drop-shadow(0 0 4px rgba(4, 8, 10, .7)); }
+#cember circle { fill: none; stroke: rgba(24, 14, 6, .4); stroke-width: 7; }
+#cember .dolu { stroke: #ffc64d; stroke-width: 6; filter: drop-shadow(0 0 3px #ff9a2e); stroke-dasharray: 0 100; }
+
+#kol { position: absolute; left: var(--sol); bottom: var(--alt); width: 136px; height: 136px; border: 1.5px solid rgba(243, 234, 216, .8); border-radius: 50%; background: rgba(11, 20, 24, .45); }
+#kol i { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px; border-radius: 50%; background: var(--kemik); pointer-events: none; }
+#kol.vur { animation: kvur .8s ease-out; }
+@keyframes kvur { 25%, 70% { box-shadow: 0 0 0 10px rgba(243, 183, 64, .4); } }
+
+/* yürüme kolu (src/ortak/yuruyus.js '.yur' ekler): çentikli bronz halka, ortada bronz topuz, dört ok, altında adı. dokunma alanı halkadan geniş, köşeye dek */
+#kol.yur { --kolB: 116px; width: var(--kolB); height: var(--kolB); bottom: calc(var(--alt) + 24px); border: 0; background: url(arayuz/halka.webp) center / 100% 100% no-repeat, radial-gradient(closest-side, rgba(11, 20, 24, .28), rgba(11, 20, 24, .46) 82%, #4a3620 83% 97%, transparent 98%); filter: drop-shadow(0 2px 4px rgba(4, 8, 10, .5)); opacity: .92; }
+#kol.yur::after { content: ''; position: absolute; inset: -26px -26px -60px -60px; }
+#kol.yur svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--altin); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+#kol.yur svg circle { display: none; }
+#kol.yur svg path { transform: scale(.74); transform-origin: 60px 60px; stroke: #ffdf9a; stroke-width: 2.4; }
+#kol.yur i { width: 50px; height: 50px; margin: -25px; background: url(arayuz/topuz.webp) center / 100% 100% no-repeat, radial-gradient(circle, #c9923a 19px, transparent 20px); }
+#kol.yur b { position: absolute; left: 50%; top: calc(100% + 5px); transform: translateX(-50%); font-size: 20px; line-height: 1; font-weight: 500; white-space: nowrap; text-shadow: var(--golge); pointer-events: none; }
+#kol.yur.tutuluyor { opacity: 1; }
+#kol.yur.tutuluyor i { filter: brightness(1.35); }
+#kol.yur.tutuluyor b { opacity: 0; }
+/* kol varken "Çembere git" sağa, yazı ikisinin üstüne */
+#kol.yur:not([hidden], .klavye) ~ #dugme { left: auto; right: var(--sag); transform: none; min-width: 0; max-width: calc(100% - var(--sol) - var(--sag) - 132px); padding: 0 14px; white-space: normal; }
+#kol.yur:not([hidden], .klavye) ~ #dugme ~ #yazi { bottom: calc(var(--alt) + 158px); }
+/* fareli bilgisayar: kol yerine yalnız tuşların adı */
+#kol.yur.klavye { animation: none; width: auto; height: auto; background: none; pointer-events: none; }
+#kol.yur.klavye :is(i, svg), #kol.yur.klavye::after { display: none; }
+#kol.yur.klavye b { position: static; display: block; transform: none; }
+
+/* hayalet el: parmak ucu kutunun 39,8 noktasında */
+#el { position: absolute; left: 0; top: 0; width: 80px; height: 110px; margin: -8px 0 0 -39px; pointer-events: none; }
+#el svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .6)); transform-origin: 39px 100px; }
+#el path { fill: rgba(243, 234, 216, .9); stroke: var(--gece); stroke-width: 2.2; stroke-linejoin: round; }
+/* görsel inince: elyazmalarının kenarındaki işaret eli. parmak ucu yine aynı noktada */
+.arayuz #el svg { height: 134px; background: url(arayuz/el.webp) 13px 2px / auto 130px no-repeat; }
+.arayuz #el path { display: none; }
+#el::before { content: ''; position: absolute; left: 39px; top: 10px; width: 64px; height: 64px; margin: -32px; border: 2.5px solid var(--altin); border-radius: 50%; opacity: 0; }
+#el.dokun svg { animation: eldokun 1.3s infinite; }
+#el.dokun::before { animation: eliz 1.3s infinite; }
+@keyframes eldokun { 0%, 60%, 100% { transform: translateY(16px) scale(1.06); } 28%, 40% { transform: scale(.94); } }
+@keyframes eliz { 0%, 28% { transform: scale(.2); opacity: 1; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
+#el.tut svg { animation: eltut 2.8s infinite; }
+#el.tut::before { animation: elhalka 2.8s infinite; }
+@keyframes eltut { 0%, 92%, 100% { transform: translateY(16px) scale(1.06); } 12%, 82% { transform: scale(.94); } }
+@keyframes elhalka { 0%, 12% { transform: scale(.3); opacity: 0; } 16% { opacity: 1; } 82% { transform: scale(1.7); opacity: 1; } 92%, 100% { transform: scale(1.7); opacity: 0; } }
+#el.sag, #el.sol { animation: elsag 1.8s ease-in-out infinite; }
+#el.sol { animation-name: elsol; }
+@keyframes elsag { 0% { transform: translateX(-90px); opacity: 0; } 15%, 75% { opacity: 1; } 85%, 100% { transform: translateX(90px); opacity: 0; } }
+@keyframes elsol { 0% { transform: translateX(90px); opacity: 0; } 15%, 75% { opacity: 1; } 85%, 100% { transform: translateX(-90px); opacity: 0; } }
+#el.it { animation: elit 1.8s ease-in-out infinite; }
+@keyframes elit { 0% { transform: none; opacity: 0; } 15%, 75% { opacity: 1; } 60%, 100% { transform: translateY(-46px); } 100% { opacity: 0; } }
+
+body.deneme #bitis { font-variant-numeric: lining-nums; position: fixed; inset: 0; overflow: auto; padding: calc(var(--ust) + 6px) var(--sag) var(--alt) var(--sol); background: var(--gece); font-size: 22px; line-height: 1.2; touch-action: pan-y; }
+body.deneme #bitis > div { max-width: 460px; min-height: 100%; margin: auto; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+body.deneme #bitis h1 { margin: 0; font-size: 26px; line-height: 1.15; }
+body.deneme #bitis table { width: 100%; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+body.deneme #bitis th { font-weight: 500; font-size: 18px; color: var(--soluk); }
+body.deneme #bitis td, body.deneme #bitis th { padding: 5px 0; border-bottom: 1px solid #34434a; text-align: right; }
+body.deneme #bitis td:first-child, body.deneme #bitis th:first-child { text-align: left; }
+body.deneme #bitis .kod { display: block; flex: none; min-height: 0; line-height: 1.4; width: 100%; background: none; font-family: inherit; padding: 10px 12px; border: 1.5px solid var(--altin); border-radius: 10px; color: var(--altin); font-weight: 700; font-size: 21px; text-align: center; white-space: nowrap; }
+body.deneme #bitis p { margin: 0; }
+body.deneme #bitis .ek { font-size: 18px; color: var(--soluk); }
+body.deneme #bitis nav { display: flex; gap: 10px; }
+body.deneme #bitis button { flex: 1; min-height: 56px; padding: 4px 8px; border: 1.5px solid var(--bronz); border-radius: 28px; background: none; font-size: 20px; line-height: 1.1; }
+
+@media (max-width: 340px) {
+  body.deneme #bitis { font-size: 19px; }
+  body.deneme #bitis > div { gap: 8px; }
+  body.deneme #bitis h1 { font-size: 22px; }
+  body.deneme #bitis td, body.deneme #bitis th { padding: 3px 0; }
+  body.deneme #bitis .kod { font-size: 17px; padding: 8px 2px; }
+}
+@media (max-height: 480px) {
+  #saha::before { height: 100px; }
+  #yazi { bottom: 18px; max-width: min(560px, 60%); }
+  #dugme:not([hidden]) ~ #yazi { bottom: calc(var(--alt) + 68px); }
+  #yazi.halkada { left: var(--sol); top: 50%; bottom: auto; max-width: 27vw; transform: translateY(-50%); }
+  #yazi.halkada.vur { animation-name: vur2; }
+  @keyframes vur2 { 30% { color: var(--altin); } }
+  #yazi b { font-size: 21px; }
+  #yazi span { font-size: 24px; }
+  #yazi.buyuk { max-width: calc(100% - 80px); }
+  #yazi.buyuk span, #yazi.buyuk.uzun span { font-size: 40px; }
+  .buyukYazi #yazi:not(.buyuk) span { font-size: 29px; }
+  #dugme { height: 60px; }
+  #kol { width: 124px; height: 124px; }
+  #kol.yur { --kolB: 108px; bottom: calc(var(--alt) + 16px); }
+  #kol.yur:not([hidden], .klavye) ~ #dugme { left: 50%; right: auto; transform: translateX(-50%); }
+  #kol.yur:not([hidden], .klavye) ~ #dugme ~ #yazi { bottom: 18px; max-width: min(560px, 60%, calc(100% - 300px)); }
+  #kol.yur:not([hidden], .klavye) ~ #dugme:not([hidden]) ~ #yazi { bottom: calc(var(--alt) + 68px); }
+  body.deneme #bitis { font-size: 18px; }
+  body.deneme #bitis > div { display: grid; max-width: 800px; grid-template-columns: 1fr 1fr; gap: 10px 28px; align-content: center; align-items: center; }
+  body.deneme #bitis table { grid-column: 1; grid-row: 1 / span 6; }
+  body.deneme #bitis td, body.deneme #bitis th { padding: 4px 0; }
+  body.deneme #bitis .kod { font-size: 18px; }
+}
